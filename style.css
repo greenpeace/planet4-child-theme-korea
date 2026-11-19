@@ -12,7 +12,49 @@ Tags: light, accessibility-ready
 Text Domain: planet4-child-theme-korea
 */
 
-/*
-	Display which theme is active right now in bottom right corner
-	See also planet4-child-theme-hongkong. Feel free to drop or hide display
-*/
+@font-face {
+	font-family: "Noto Sans KR";
+	src: url("./static/fonts/NotoSansKR-Regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Noto Sans KR";
+	src: url("./static/fonts/NotoSansKR-Medium.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Noto Sans KR";
+	src: url("./static/fonts/NotoSansKR-Bold.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+}
+
+:root {
+  --font-family-primary: "Noto Sans KR", sans-serif;
+  --font-family-secondary: "Noto Sans KR", sans-serif;
+  --font-family-tertiary: "Noto Sans KR", sans-serif;
+}
+
+body {
+  word-break: keep-all;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.nav-donate,
+.nav-item,
+.columns-block a:not(.btn),
+.page-section-header {
+  font-weight: 700;
+}
