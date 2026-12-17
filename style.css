@@ -42,8 +42,32 @@ Text Domain: planet4-child-theme-korea
   --font-family-tertiary: "Noto Sans KR", sans-serif;
 }
 
+/* ------------------------------------------------------------------
+   Korean line breaking (ko-KR)
+   Korean reads in eojeol — meaning units delimited by spaces — so lines
+   must break only at spaces. W3C KLReq recommends `word-break: keep-all`.
+
+   `body` already sets keep-all, but it's a type selector (0,0,1) and is
+   overridden by the class selectors (0,1,0) that core blocks use to set
+   `word-break: break-word` (a legacy alias for `normal` +
+   `overflow-wrap: anywhere`; `normal` breaks Hangul between syllables).
+
+   Re-assert keep-all on the containers that reset it — descendants
+   inherit, so no need to target every text element.
+   ------------------------------------------------------------------ */
+
 body {
   word-break: keep-all;
+  overflow-wrap: break-word; /* last-resort break for long URLs/tokens */
+}
+
+body .wp-block-column,
+body .wp-block-columns,
+body .wp-block-media-text > .wp-block-media-text__content,
+body .wp-block-button__link,
+body .posts-list .wp-block-post-excerpt p {
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 h1,
